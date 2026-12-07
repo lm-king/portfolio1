@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PORTFOLIO · 展陈与视觉作品集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Noto+Sans+SC:wght@200;300;400;500&family=Noto+Serif+SC:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .cinema-stage{
+    margin-top:48px;display:flex;flex-direction:column;align-items:center;gap:18px;
+  }
+  .cinema-frame{
+    position:relative;width:100%;max-width:920px;
+    aspect-ratio:16/9;
+    display:flex;align-items:center;justify-content:center;
+    background:transparent;border:0;
+  }
+  .cinema-video{
+    display:block;width:100%;height:100%;
+    object-fit:contain;
+  }
+  .cinema-arrow{
+    position:absolute;top:50%;z-index:2;transform:translateY(-50%);
+    width:40px;height:40px;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.05);border:1px solid rgba(232,230,225,.2);
+    color:#fff;font-family:var(--serif);font-size:18px;line-height:1;cursor:pointer;
+    transition:background .4s ease,border-color .4s ease;
+  }
+  .cinema-prev{left:-52px}
+  .cinema-next{right:-52px}
+  .cinema-arrow:hover{background:rgba(255,255,255,.18);border-color:rgba(232,230,225,.6)}
+  .cinema-arrow[hidden]{display:none}
+  .cinema-count{
+    font-family:var(--serif);font-size:12px;letter-spacing:.36em;color:var(--ink-faint);
+  }
+  .cinema-info{text-align:center;max-width:680px}
+  .cinema-sub{
+    font-family:var(--serif);font-style:italic;font-size:12px;
+    letter-spacing:.34em;color:var(--ink-faint);text-transform:uppercase;
+  }
+  .cinema-note{
+    margin-top:12px;font-family:var(--serif);font-size:clamp(20px,2.6vw,30px);
+    font-weight:500;color:#fff;line-height:1.5;
+  }
+  .cinema-desc{
+    margin-top:12px;font-size:14px;color:var(--ink-dim);line-height:2;letter-spacing:.06em;
+  }
+  @media(max-width:600px){
+    .cinema-frame{aspect-ratio:16/9}
+    .cinema-arrow{width:34px;height:34px;font-size:16px}
+    .cinema-prev{left:-14px}
+    .cinema-next{right:-14px}
+  }
+</style>
+</head>
+<body>
+
+<!-- 导航栏 -->
+<nav id="nav">
+  <a class="nav-logo" href="#home">Portfolio</a>
+  <ul class="nav-links">
+    <li><a href="#home">首页</a></li>
+    <li><a href="#about">关于</a></li>
+    <li><a href="#work">展厅专页</a></li>
+    <li><a href="#video">影像</a></li>
+    <li><a href="#contact">联系</a></li>
+  </ul>
+</nav>
+
+<!-- 首屏 Hero 区域 -->
+<header class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-head">
+      <p class="hero-eyebrow">Exhibition &amp; Visual Design</p>
+      <h1 class="hero-title">作品集<br><em>Portfolio</em></h1>
+      <p class="hero-sub"><span>展陈与视觉叙事</span><span>以空间为媒介</span><span>以光影为语言</span></p>
+    </div>
+    <div class="hero-foot">
+      <span class="hero-rule"></span>
+      <p class="hero-index">SELECTED WORKS — 01 / 04</p>
+    </div>
+  </div>
+  <a class="scroll-hint" href="#about">Scroll <span class="arrow">↓</span></a>
+</header>
+
+<!-- 关于 About 区域 -->
+<section id="about">
+  <p class="sec-label reveal">01 — About</p>
+  <h2 class="sec-title reveal" data-delay="1">关于 <em>Seeing.</em></h2>
+  <div class="rule"></div>
+  <div class="about-grid">
+    <div class="about-text reveal" data-delay="1">
+      <p><strong>背景</strong> — 视觉传达设计专业，主攻小型临时展览与展陈设计。擅长在有限的场域内，用装置、影像与平面语言构建完整的空间叙事。</p>
+      <p><strong>技能</strong> — 从概念到落地，覆盖展览的全链条表达：</p>
+      <!-- 技能列表由 JS 依据 skills 数据渲染 -->
+      <ul class="skill-list" id="skillList"></ul>
+    </div>
+    <figure class="about-img reveal" data-delay="2">
+      <img id="aboutImg" src="images/1.jpg" alt="光影空间">
+      <span class="frame"></span>
+      <figcaption>Light &amp; Space</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 作品展示 Works 区域 -->
+<section id="work">
+  <div class="work-head">
+    <div>
+      <p class="sec-label reveal">02 — Exhibition Page</p>
+      <h2 class="sec-title reveal" data-delay="1">Selected <em>Work</em></h2>
+      <div class="rule"></div>
+    </div>
+    <p class="work-note reveal" data-delay="2">四组项目<br>四个叙事切面。</p>
+  </div>
+
+  <!-- 卡片外壳由 JS 依据 projects 数据渲染 -->
+  <div class="work-grid" id="workGrid"></div>
+</section>
+
+<!-- 影像 Cinema 区域 -->
+<section id="video" class="video-sec">
+  <p class="sec-label reveal">03 — Screening Room</p>
+  <h2 class="sec-title reveal" data-delay="1">影像 <em>Cinema.</em></h2>
+  <div class="rule" style="margin:32px auto 0"></div>
+
+  <div class="cinema-stage reveal" data-delay="2">
+    <div class="cinema-frame">
+      <button class="cinema-arrow cinema-prev" id="cinemaPrev" type="button" aria-label="上一个视频">&lt;</button>
+      <video class="cinema-video" id="cinemaVideo" controls loop playsinline preload="metadata"></video>
+      <button class="cinema-arrow cinema-next" id="cinemaNext" type="button" aria-label="下一个视频">&gt;</button>
+    </div>
+    <p class="cinema-count" id="cinemaCount"></p>
+    <div class="cinema-info">
+      <p class="cinema-sub" id="cinemaSub"></p>
+      <p class="cinema-note" id="cinemaNote"></p>
+      <p class="cinema-desc"><em>本地视频</em> ／ 展厅大屏循环影像</p>
+    </div>
+  </div>
+</section>
+
+<!-- 联系 Contact 区域 -->
+<section id="contact" class="contact">
+  <p class="exit-label reveal">04 — The Exit</p>
+  <h2 class="big-name reveal" data-delay="1">感谢 <em>观看。</em></h2>
+  <div class="rule" style="margin:32px auto 0"></div>
+  <a class="email reveal" data-delay="2" href="mailto:hello@example.com">hello@example.com</a>
+  <div class="reveal" data-delay="2">
+    <div class="btn-row">
+      <a class="btn" href="./portfolio.pdf" download="portfolio.pdf"><span>下载作品集 PDF</span></a>
+      <button class="btn ghost" id="open-copyright"><span>版权信息</span></button>
+    </div>
+    <p class="dl-hint">若文件未自动下载，请右键点击并选择“链接另存为”</p>
+  </div>
+  <p class="copyright reveal" data-delay="3">© 2026 Portfolio · All Rights Reserved</p>
+</section>
+
+<!-- 页脚 Footer 区域 -->
+<footer>
+  <span>Portfolio — Exhibition &amp; Visual</span>
+  <span>Designed in the Dark · 2026</span>
+</footer>
+
+<!-- ======= 技能详情弹窗 ======= -->
+<div class="modal" id="skillModal">
+  <div class="work-box">
+    <button class="modal-close" id="closeSkill" aria-label="关闭">×</button>
+    <aside class="work-info">
+      <p class="panel-tag" id="skTag"></p>
+      <h3 id="skTitle"></h3>
+      <div class="work-divider"></div>
+      <p class="work-long" id="skDesc"></p>
+    </aside>
+    <div class="modal-grid" id="skGrid"></div>
+  </div>
+</div>
+
+<!-- ======= 图片灯箱 ======= -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="closeLightbox" aria-label="关闭">×</button>
+  <div class="lb-figure">
+    <div class="lb-stage">
+      <button class="lb-arrow lb-prev" id="lbPrev" type="button" aria-label="上一张">&lt;</button>
+      <div class="lb-flow" id="lbFlow"></div>
+      <button class="lb-arrow lb-next" id="lbNext" type="button" aria-label="下一张">&gt;</button>
+    </div>
+    <p class="lb-count" id="lbCount"></p>
+    <div class="lb-info">
+      <p class="lb-sub" id="lbSub"></p>
+      <p class="lb-title" id="lbTitle"></p>
+      <p class="lb-note" id="lbNote"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ======= 版权弹窗 ======= -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <button class="modal-close" id="close-copyright">×</button>
+    <h3>版权信息 <em style="font-size:18px">Copyright</em></h3>
+    <p>本站所有作品（含装置建模、平面物料、产品、UI、影像与摄影）均为个人原创，未经书面许可，请勿转载、商用或二次创作。</p>
+    <p style="margin-top:16px">© 2026 Portfolio. All Rights Reserved.</p>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+  const projectCoverPaths = {
+    'works/project-01.html': 'images/project-01/1.jpg',
+    'works/project-02.html': 'images/project-02/5.jpg',
+    'works/project-03.html': 'images/project-03/5.jpg',
+    'works/project-04.html': 'images/project-04/1.jpg'
+  };
+  document.querySelectorAll('#workGrid .card').forEach(card => {
+    const coverPath = projectCoverPaths[card.getAttribute('href')];
+    const image = card.querySelector('img');
+    if (coverPath && image) image.src = coverPath;
+  });
+
+  const VIDEOS = [
+    {src:'images/1.mp4', sub:'AI Short Film — Loop', note:'展厅大屏循环影像'},
+    {src:'videos/2.mp4', sub:'Making of — Process', note:'布展过程与现场记录'},
+    {src:'videos/3.mp4', sub:'Loop Study', note:'无缝循环版本测试'}
+  ];
+  const cinemaVideo = document.getElementById('cinemaVideo');
+  const cinemaPrev = document.getElementById('cinemaPrev');
+  const cinemaNext = document.getElementById('cinemaNext');
+  const cinemaCount = document.getElementById('cinemaCount');
+  const cinemaSub = document.getElementById('cinemaSub');
+  const cinemaNote = document.getElementById('cinemaNote');
+  if (cinemaVideo && cinemaPrev && cinemaNext && cinemaCount && cinemaSub && cinemaNote && VIDEOS.length) {
+    let videoIndex = 0;
+    function showVideo(index) {
+      videoIndex = (index + VIDEOS.length) % VIDEOS.length;
+      const item = VIDEOS[videoIndex];
+      cinemaVideo.src = item.src;
+      cinemaSub.textContent = item.sub || '';
+      cinemaNote.textContent = item.note || '';
+      cinemaCount.textContent = `${String(videoIndex + 1).padStart(2, '0')} / ${String(VIDEOS.length).padStart(2, '0')}`;
+      const single = VIDEOS.length < 2;
+      cinemaPrev.hidden = single;
+      cinemaNext.hidden = single;
+      cinemaCount.hidden = single;
+      cinemaVideo.load();
+    }
+    cinemaPrev.addEventListener('click', () => showVideo(videoIndex - 1));
+    cinemaNext.addEventListener('click', () => showVideo(videoIndex + 1));
+    showVideo(0);
+  }
+</script>
+</body>
+</html>

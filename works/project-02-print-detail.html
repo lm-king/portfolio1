@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>平面物料与印刷细节 · Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Noto+Sans+SC:wght@200;300;400;500&family=Noto+Serif+SC:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { width:100%; height:100%; margin:0; }
+    body.print-detail-page {
+      width:100vw; height:100vh; overflow:hidden;
+      background:#1a1a1a; color:#e8e6e1;
+      font-family:var(--sans,"Noto Sans SC",sans-serif);
+    }
+    .pd-dashboard { display:flex; width:100vw; height:100vh; }
+    .pd-left {
+      width:30%; height:100%; padding:40px;
+      display:flex; flex-direction:column;
+      border-right:1px solid rgba(232,230,225,.1);
+    }
+    .pd-back {
+      align-self:flex-start; color:rgba(232,230,225,.72);
+      font-size:12px; letter-spacing:.12em; text-decoration:none;
+      transition:color .25s;
+    }
+    .pd-back:hover { color:#fff; }
+    .pd-intro {
+      flex:1; display:flex; flex-direction:column; justify-content:center;
+      min-height:0; overflow-y:auto; padding-right:8px;
+      scrollbar-width:thin; scrollbar-color:rgba(232,230,225,.3) transparent;
+    }
+    .pd-intro::-webkit-scrollbar { width:3px; }
+    .pd-intro::-webkit-scrollbar-thumb { background:rgba(232,230,225,.3); }
+    .pd-tag {
+      margin:0 0 18px; color:rgba(232,230,225,.5);
+      font-size:11px; letter-spacing:.24em;
+    }
+    .pd-title {
+      margin:0; font-family:var(--sans,"Noto Sans SC",sans-serif);
+      font-size:clamp(28px,2.6vw,44px); font-weight:500;
+      line-height:1.3; letter-spacing:.02em;
+    }
+    .pd-divider {
+      width:56px; height:1px; margin:28px 0;
+      background:rgba(232,230,225,.45);
+    }
+    .pd-copy {
+      max-width:34em; color:rgba(232,230,225,.66);
+      font-size:13px; font-weight:300; line-height:2; letter-spacing:.05em;
+    }
+    .pd-copy p { margin:0; }
+    .pd-copy p + p { margin-top:14px; }
+    .pd-thumbs {
+      display:flex; gap:12px; overflow-x:auto; overflow-y:hidden;
+      padding:4px 2px 12px;
+      scrollbar-width:thin; scrollbar-color:rgba(232,230,225,.35) transparent;
+    }
+    .pd-thumbs::-webkit-scrollbar { height:3px; }
+    .pd-thumbs::-webkit-scrollbar-thumb { background:rgba(232,230,225,.35); }
+    .pd-thumb {
+      flex:0 0 92px; height:68px; padding:0;
+      border:1px solid rgba(232,230,225,.18); background:#111;
+      cursor:pointer; opacity:.55; transition:opacity .25s,border-color .25s;
+    }
+    .pd-thumb img { display:block; width:100%; height:100%; object-fit:cover; }
+    .pd-thumb-text {
+      display:flex; align-items:center; justify-content:center;
+      width:100%; height:100%;
+      color:rgba(232,230,225,.8); font-size:11px; letter-spacing:.12em;
+    }
+    .pd-thumb:hover { opacity:.85; }
+    .pd-thumb.is-active { opacity:1; border-color:#e8e6e1; }
+    .pd-right {
+      width:70%; height:100%; padding:40px;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .pd-main {
+      display:block; max-width:100%; max-height:100%;
+      width:auto; height:auto; object-fit:contain;
+    }
+    .pd-frame {
+      display:block; width:100%; height:100%;
+      border:1px solid rgba(232,230,225,.14); background:#fff;
+    }
+    .pd-main[hidden], .pd-frame[hidden] { display:none; }
+    @media(max-width:900px) {
+      .pd-left, .pd-right { padding:24px; }
+      .pd-thumb { flex-basis:76px; height:56px; }
+    }
+  </style>
+</head>
+<body class="print-detail-page">
+  <main class="pd-dashboard">
+    <aside class="pd-left">
+      <a class="pd-back" href="project-02.html">← 返回项目</a>
+      <div class="pd-intro">
+        <p class="pd-tag">02 / 04 — Graphic</p>
+        <h1 class="pd-title">田中一光：传统与现代的融合者</h1>
+        <div class="pd-divider"></div>
+        <div class="pd-copy">
+          <p>田中一光（1930-2002）出生于日本奈良，1950年毕业于京都市立美术专门学校。他是日本战后第二代设计师的代表，与福田繁雄齐名，被公认为日本设计界的“巨匠”。他最具标志性的成就，是将日本传统美学（如琳派艺术、浮世绘、能剧）与西方现代主义设计语言（如包豪斯、构成主义）完美融合，创造出一种既极简又极具张力的“新日本表情”。</p>
+          <p>他的设计生涯横跨海报、书籍、字体、品牌形象等多个领域，代表作包括：</p>
+          <p>《日本舞蹈》海报：将艺伎形象简化为纯粹的几何方块与圆形，成为极简设计的经典。</p>
+          <p>无印良品（MUJI）：他是品牌创始元老之一，其“无装饰、重本质”的理念奠定了MUJI至今的视觉基调。</p>
+          <p>东京奥运会：参与了1964年东京奥运会视觉传达系统的设计。</p>
+        </div>
+      </div>
+      <div class="pd-thumbs" id="pdThumbs" aria-label="作品缩略图列表">
+        <button class="pd-thumb is-active" type="button" data-type="html" data-src="../images/project-02/田中一光-交互原型.html" aria-label="查看 田中一光-交互原型"><span class="pd-thumb-text">交互原型</span></button>
+
+        <button class="pd-thumb" type="button" data-src="../images/project-02/11.jpg" data-alt="平面物料与印刷细节" aria-label="查看 平面物料与印刷细节"><img src="../images/project-02/11.jpg" alt="" loading="lazy"></button>
+<button class="pd-thumb" type="button" data-src="../images/project-02/12.jpg" data-alt="图片 12" aria-label="查看 图片 12"><img src="../images/project-02/12.jpg" alt="" loading="lazy"></button>
+<button class="pd-thumb" type="button" data-src="../images/project-02/13.jpg" data-alt="图片 13" aria-label="查看 图片 13"><img src="../images/project-02/13.jpg" alt="" loading="lazy"></button>
+<button class="pd-thumb" type="button" data-src="../images/project-02/14.jpg" data-alt="图片 14" aria-label="查看 图片 14"><img src="../images/project-02/14.jpg" alt="" loading="lazy"></button>
+<button class="pd-thumb" type="button" data-src="../images/project-02/15.jpg" data-alt="图片 15" aria-label="查看 图片 15"><img src="../images/project-02/15.jpg" alt="" loading="lazy"></button>
+      </div>
+    </aside>
+    <section class="pd-right" aria-label="作品大图展示区">
+      <img class="pd-main" id="pdMain" src="" alt="" hidden>
+      <iframe class="pd-frame" id="pdFrame" title="田中一光-交互原型" src="../images/project-02/田中一光-交互原型.html"></iframe>
+    </section>
+  </main>
+  <script>
+    (function () {
+      const main = document.getElementById('pdMain');
+      const frame = document.getElementById('pdFrame');
+      const thumbs = Array.from(document.querySelectorAll('.pd-thumb'));
+      if (!main || !frame || !thumbs.length) return;
+      thumbs.forEach(thumb => {
+        thumb.addEventListener('click', () => {
+          if (thumb.dataset.type === 'html') {
+            main.hidden = true;
+            frame.hidden = false;
+            frame.src = thumb.dataset.src;
+          } else {
+            frame.hidden = true;
+            main.hidden = false;
+            main.src = thumb.dataset.src;
+            main.alt = thumb.dataset.alt || '';
+          }
+          thumbs.forEach(item => item.classList.toggle('is-active', item === thumb));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
